@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: prod.dockerfile
+    container_name: app
+    ports:
+      - "4848:4848"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
